@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c8102e">
+<title>Agenda Semanal — baixar o app</title>
+<meta name="description" content="Agenda Semanal da E.M. Valdomiro Silva Costa: tarefas, reuniões e lembretes. Baixe o app para Android.">
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e direta, para professores e servidores (muitos com 40+).
+   IDEA: o próprio app é a vitrine — telas reais num celular e no PC.
+   PICTURE: celular com a agenda ao lado do título; janela do PC mais abaixo.
+   COLOUR and TYPE: branco dominante, vermelho #c8102e da escola, tinta escura; Archivo grande.
+   LAYOUT: faixa vermelha com título + botões grandes de download → como instalar → recursos → dúvidas. */
+:root{--red:#c8102e;--red2:#9e0b23;--ink:#1d1415;--muted:#5e5153;--soft:#fff3f5;--line:#efd6db}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:19px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--red)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:4px solid #ffb703;outline-offset:3px}
+.top{background:var(--red);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;padding:16px 0}
+.bar img{width:54px;height:54px;border-radius:50%;background:#fff}
+.bar b{font-size:18px;line-height:1.25}
+.bar span{display:block;font-weight:400;font-size:16px;opacity:.9}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(18px,4vw,48px) 0 clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.hero p.lead{font-size:clamp(20px,2.2vw,24px);margin:0 0 28px;color:#ffe6ea;max-width:34ch}
+.dl{display:grid;gap:14px;max-width:560px}
+.btn{display:flex;align-items:center;gap:16px;min-height:76px;padding:12px 22px;border-radius:18px;text-decoration:none;font-weight:800;font-size:22px;line-height:1.2;border:3px solid #fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{flex:none;width:40px;height:40px}
+.btn small{display:block;font-weight:600;font-size:16px;opacity:.85}
+.btn.primary{background:#fff;color:var(--red)}
+.btn.ghost{color:#fff;background:transparent}
+.btn.off{opacity:.55;pointer-events:none}
+.note{font-size:16px;color:#ffe6ea;margin:14px 0 0}
+.phone{justify-self:center;width:min(330px,82vw);border-radius:42px;background:#1d1415;padding:12px;box-shadow:0 30px 60px rgba(60,0,10,.45)}
+.phone img{border-radius:32px}
+section{padding:clamp(44px,7vw,84px) 0}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 30px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.card{border:2px solid var(--line);border-radius:22px;padding:26px;background:#fff}
+.card h3{display:flex;align-items:center;gap:12px;font-size:25px;margin:0 0 14px}
+.card h3 svg{width:34px;height:34px;flex:none}
+ol{margin:0;padding-left:1.3em}
+ol li{margin:0 0 10px;padding-left:4px}
+ol li::marker{font-weight:800;color:var(--red)}
+.tip{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:17px;margin-top:14px}
+.feat{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.f h3{font-size:22px;margin:12px 0 6px}
+.f p{margin:0;color:var(--muted)}
+.f .ic{width:56px;height:56px;border-radius:16px;background:var(--red);display:grid;place-items:center}
+.f .ic svg{width:32px;height:32px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.shots figure{margin:0}
+.shots img{border-radius:22px;border:2px solid var(--line)}
+.shots figcaption{text-align:center;font-weight:700;margin-top:8px}
+.pc{margin-top:40px;border-radius:16px;overflow:hidden;border:2px solid var(--line);box-shadow:0 18px 40px rgba(60,0,10,.12)}
+.pc .chrome{background:#f3eaec;padding:10px 14px;font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.pc .chrome i{width:12px;height:12px;border-radius:50%;background:#e2c5ca;display:inline-block}
+details{border:2px solid var(--line);border-radius:16px;padding:6px 20px;margin:0 0 12px;background:#fff}
+summary{cursor:pointer;font-weight:800;font-size:20px;min-height:52px;display:flex;align-items:center}
+details p{margin:4px 0 14px;color:var(--muted)}
+footer{background:var(--ink);color:#e9dfe1;padding:30px 0;font-size:16px}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{width:44px;height:44px;border-radius:50%;background:#fff}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.phone{order:2}.steps,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:18px}.shots{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{scroll-snap-align:start}.btn{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar"><img src="logo.png" alt="Logo da E.M. Valdomiro Silva Costa"><b>E.M. Valdomiro Silva Costa<span>Virgem da Lapa – MG</span></b></div>
+    <div class="hero">
+      <div>
+        <h1>Sua semana organizada, no celular</h1>
+        <p class="lead">Tarefas, reuniões, pendências e lembretes na hora certa. Letras grandes e botões fáceis de tocar.</p>
+        <div class="dl">
+          <a class="btn primary" id="dl-apk" href="AgendaSemanal.apk" download type="application/vnd.android.package-archive">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+            <span>Baixar para Android<small>Versão 2.0 · arquivo APK · 1,5 MB</small></span>
+          </a>
+        </div>
+        <p class="note">Gratuito. Funciona no Android 8 ou mais novo. Use o mesmo usuário e a mesma senha do programa do computador. Para criar conta, peça a chave à coordenação.</p>
+      </div>
+      <div class="phone"><img src="cel-hero.jpg" alt="Tela da agenda no celular: dias da semana e atividades com horário" width="720" height="1541"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="instalar">
+  <div class="wrap">
+    <h2>Como instalar</h2>
+    <p class="sub">Leva poucos minutos. Na primeira vez, o celular mostra um aviso de segurança, porque o app não vem da Play Store. É só seguir os passos.</p>
+    <div class="steps">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="#c8102e" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52z"/></svg>No celular Android</h3>
+        <ol>
+          <li>Toque em <b>Baixar para Android</b>.</li>
+          <li>Quando o download terminar, toque no arquivo <b>AgendaSemanal.apk</b>.</li>
+          <li>Se aparecer "instalação bloqueada", toque em <b>Configurações</b> e ative <b>Permitir desta fonte</b>.</li>
+          <li>Toque em <b>Instalar</b> e depois em <b>Abrir</b>.</li>
+          <li>Entre com seu usuário e senha e toque em <b>Permitir</b> nas notificações.</li>
+        </ol>
+        <p class="tip">Já tinha a versão anterior? Desinstale ela antes de instalar esta.</p>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="#c8102e" aria-hidden="true"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 00-5-5.92V4a1 1 0 10-2 0v1.08A6 6 0 006 11v5l-2 2v1h16v-1l-2-2z"/></svg>Para os lembretes chegarem na hora</h3>
+        <ol>
+          <li>Abra <b>Configurações → Apps → Agenda Semanal</b>.</li>
+          <li>Toque em <b>Bateria</b> e escolha <b>Sem restrições</b>.</li>
+          <li>Em celulares Xiaomi, ative também o <b>Início automático</b>.</li>
+          <li>No app, toque no seu nome (canto de cima) e em <b>Testar notificação</b>.</li>
+        </ol>
+        <p class="tip">Sem isso, alguns celulares atrasam os avisos para economizar bateria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feat">
+  <div class="wrap">
+    <h2>O que a agenda faz</h2>
+    <p class="sub">As mesmas informações aparecem no celular e no programa do computador. Cada pessoa vê só a própria agenda.</p>
+    <div class="grid3">
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></div><h3>Semana inteira</h3><p>Atividades por dia e horário, com repetição semanal e prioridade.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 00-5-5.92V4a1 1 0 10-2 0v1.08A6 6 0 006 11v5l-2 2v1h16v-1l-2-2z"/></svg></div><h3>Lembrete na hora</h3><p>Aviso no horário de começar ou alguns minutos antes, mesmo com o app fechado.</p></div>
+      <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A6 6 0 006 20h13a5 5 0 00.35-9.96z"/></svg></div><h3>Funciona sem internet</h3><p>Mostra a agenda salva no celular e envia as mudanças quando a conexão volta.</p></div>
+    </div>
+    <div class="shots">
+      <figure><img src="cel-atividade.jpg" alt="Formulário de atividade com campos grandes" loading="lazy" width="720" height="1541"><figcaption>Nova atividade</figcaption></figure>
+      <figure><img src="cel-pendencias.jpg" alt="Lista de pendências e reuniões" loading="lazy" width="720" height="1541"><figcaption>Pendências</figcaption></figure>
+      <figure><img src="cel-conta.jpg" alt="Área do usuário com troca de senha e lembretes" loading="lazy" width="720" height="1541"><figcaption>Área do usuário</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap">
+    <h2>Dúvidas</h2>
+    <details><summary>É seguro instalar fora da Play Store?</summary><p>Sim. O app é da própria escola. O aviso aparece com qualquer app que não vem da loja. Baixe sempre por esta página.</p></details>
+    <details><summary>Esqueci minha senha. E agora?</summary><p>Peça à coordenação: o administrador troca a senha pelo programa do computador. Depois, você pode mudar a senha na Área do usuário.</p></details>
+    <details><summary>Meu celular é antigo. Funciona?</summary><p>Funciona em Android 8 ou mais novo, o que inclui praticamente todos os celulares dos últimos 7 anos. O app é leve (1,5 MB) e não precisa da Play Store.</p></details>
+    <details><summary>Preciso de internet?</summary><p>Para entrar e sincronizar, sim. Sem internet, o app mostra a última cópia salva e envia as mudanças quando a conexão voltar.</p></details>
+    <details><summary>As letras estão pequenas no meu celular.</summary><p>O app acompanha o tamanho de fonte do Android. Vá em Configurações → Tela → Tamanho da fonte e aumente.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="logo.png" alt=""><span>Agenda Semanal · E.M. Valdomiro Silva Costa · Virgem da Lapa – MG</span></div></footer>
+
+</body>
+</html>
